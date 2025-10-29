@@ -65,7 +65,7 @@ export class Animal {
     }
 
     Afficher() {
-        return (` Il s'appelle ${this.#nom}, c'est est un(e) ${this.#race} de couleur ${this.#couleur} et ${ this.#vole ? " il peut voler" : "ne peut pas voler"}.`);
+        return (` Il s'appelle ${this.#nom}, c'est est un(e) ${this.#race} de couleur ${this.#couleur} et ${ this.#vole ? " il peut voler" : "ne peut pas voler :("}`);
     }
     
 }

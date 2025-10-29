@@ -13,13 +13,11 @@ let Affichage = document.getElementById("resultat-animal");
 let BtnCreer = document.getElementById("creer")
 
 //CREATION DU TABLEAU
- 
 let tAnimaux = [];
 
-//event du formulaire
+//Affichage du resultat en cliquant sur le bouton "creer"
 BtnCreer.addEventListener("click", () => {
     ErrorBox.textContent = "";
-    Affichage.textContent = ""; 
 
     let race = document.getElementById("race").value;
     let nom = document.getElementById("nom").value;
@@ -30,13 +28,15 @@ BtnCreer.addEventListener("click", () => {
         //creation de l'animal
         const animal = new Animal(race, vole, nom, couleur);
 
-        
-
         //Affichage du resultat dans la div 
-        Affichage.textContent = `Un animal est apparu !! ${animal.getAfficher()}`;
+        const pResultat = document.createElement("p");
+
+        pResultat.textContent = `Un animal est apparu !! ${animal.getAfficher()} `;
+        Affichage.appendChild(pResultat)
+
         //ajout dans le tableau
-        tAnimaux.push(animal);
-        
+        tAnimaux.push(animal);  
+
     } catch (Error) {
         ErrorBox.innerHTML = "Erreur : " + Error.message;
     }

@@ -5,17 +5,18 @@ body {
     background-color: #f9f9f9;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: start;
     min-height: 100px;
     margin: 0;
     padding: 30px;
+    justify-content: center;
+    align-items: center;
+
 }
 
 #resultat-animal {
     margin-top: 15px; 
     padding: 10px; 
-    background-color:  #a89ee0; 
+    background-color:  #c8beff; 
     border-radius: 5px;
     font-weight: bold;
 }
@@ -56,4 +57,8 @@ display: none; /* reste caché si vide */
 
 #error-box:empty{
     display: none;
+}
+
+li{
+    margin-top: 10px;
 }

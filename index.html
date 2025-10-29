@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Animal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <form action="#" method="post" id="form">
+        <h2>Generateur Animal</h2>
+        <input type="text" id="race" name="race" placeholder="RACE">
+        <br>
+        <br>
+        <input type="text" id="nom" name="nom" placeholder="NOM">
+        <br>
+        <br>
+        <input type="text" id="couleur" name="couleur" placeholder="COULEUR">
+        <br>
+        <br>
+        Vole-t-il ? <input type="checkbox" id="vole_oui"> <br><br>
+        <button type="button" id="creer">Creer</button>
+    </form>
+
+    <div id="error-box"></div>
+    <div id="resultat-animal"></div>
+    <script type="module" src="./js/gestion_des_animaux.js"></script>
+</body>
+
+</html>

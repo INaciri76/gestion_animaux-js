@@ -30,12 +30,13 @@ BtnCreer.addEventListener("click", () => {
         //creation de l'animal
         const animal = new Animal(race, vole, nom, couleur);
 
-        //ajout dans le tableau
-        tAnimaux.push(animal);
+        
 
         //Affichage du resultat dans la div 
         Affichage.textContent = `Un animal est apparu !! ${animal.getAfficher()}`;
-
+        //ajout dans le tableau
+        tAnimaux.push(animal);
+        
     } catch (Error) {
         ErrorBox.innerHTML = "Erreur : " + Error.message;
     }

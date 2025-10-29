@@ -1,43 +1,41 @@
 "use strict";
 
 import { Animal } from "./Animal.js";
-//-------TEST---------
-// let animal = new Animal("chat", false, "minou", "orange");
-// console.log (animal);
-// console.log(animal.getAfficher()); //test de l'affichage  
 
-//RECUPERATION DES ELEMENTS HTML
+// Récupération des éléments HTML
+const ErrorBox = document.getElementById("error-box");
+const Affichage = document.getElementById("resultat-animal");
+const BtnCreer = document.getElementById("creer");
 
-let ErrorBox = document.getElementById("error-box");
-let Affichage = document.getElementById("resultat-animal");
-let BtnCreer = document.getElementById("creer")
 
-//CREATION DU TABLEAU
-let tAnimaux = [];
-
-//Affichage du resultat en cliquant sur le bouton "creer"
+// Gestion du clic sur le bouton "Créer"
 BtnCreer.addEventListener("click", () => {
-    ErrorBox.textContent = "";
+    ErrorBox.textContent = ""; // On vide les erreurs précédentes
 
-    let race = document.getElementById("race").value;
-    let nom = document.getElementById("nom").value;
-    let vole = document.getElementById("vole_oui").checked;
-    let couleur = document.getElementById("couleur").value;
+    const race = document.getElementById("race").value;
+    const nom = document.getElementById("nom").value;
+    const vole = document.getElementById("vole_oui").checked;
+    const couleur = document.getElementById("couleur").value;
 
     try {
-        //creation de l'animal
+        // Création de l’animal
         const animal = new Animal(race, vole, nom, couleur);
 
-        //Affichage du resultat dans la div 
+        // Affichage dans la div "resultat-animal"
         const pResultat = document.createElement("p");
+        pResultat.textContent = `Un animal est apparu !! ${animal.getAfficher()}`;
+        Affichage.appendChild(pResultat);
 
-        pResultat.textContent = `Un animal est apparu !! ${animal.getAfficher()} `;
-        Affichage.appendChild(pResultat)
-
-        //ajout dans le tableau
-        tAnimaux.push(animal);  
-
-    } catch (Error) {
-        ErrorBox.innerHTML = "Erreur : " + Error.message;
+        // Sauvegarde dans le localStorage
+        let animalJSON = {"nom":nom, "race":race, "vole":vole, "couleur":couleur};
+        let animalString = JSON.stringify(animalJSON);
+        localStorage.setItem("animal", animalString);
+        
+        //-------------------------TESTS AFFICHAGE DANS CONSOLE + STOCKAGE DANS LOCAL-----------------------------------
+        // console.log("Tableau avant :", JSON.parse(localStorage.getItem("listeAnimaux")));
+        // console.log("Tableau après : " , animal);
+        
+    } catch (error) {
+        ErrorBox.textContent = "Erreur : " + error.message;
     }
 });
